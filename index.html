@@ -22,8 +22,6 @@ background:#06162b;
 color:white;
 }
 
-/* HEADER */
-
 header{
 padding:30px 20px;
 background:#102544;
@@ -34,23 +32,17 @@ font-weight:bold;
 color:#ffd500;
 }
 
-/* LOGO */
-
 .logo{
 width:170px;
 margin-bottom:15px;
 filter:drop-shadow(0 0 10px #000);
 }
 
-/* CONTAINER */
-
 .container{
 max-width:1000px;
 margin:auto;
 padding:20px;
 }
-
-/* CARD */
 
 .card{
 background:#102544;
@@ -66,8 +58,6 @@ margin-bottom:15px;
 color:#ffffff;
 }
 
-/* INPUTS */
-
 input,
 textarea,
 select{
@@ -82,8 +72,6 @@ color:white;
 font-size:15px;
 
 }
-
-/* BUTTON */
 
 button{
 
@@ -106,8 +94,6 @@ opacity:0.9;
 transform:scale(1.01);
 }
 
-/* CRIMES */
-
 .crime{
 
 padding:12px;
@@ -117,8 +103,6 @@ border-radius:10px;
 margin-top:10px;
 
 }
-
-/* RESULTADO */
 
 .resultado{
 
@@ -130,8 +114,6 @@ line-height:1.8;
 border:1px solid #2d5fa8;
 
 }
-
-/* RANGE */
 
 .range-box{
 
@@ -146,8 +128,6 @@ border:1px solid #2d5fa8;
 input[type="range"]{
 accent-color:#ffd500;
 }
-
-/* TOTAL */
 
 .total-box{
 
@@ -170,7 +150,7 @@ font-size:16px;
 <header>
 
 <img 
-src="PRD IMAGEM.png"
+src="PRD.png"
 class="logo"
 alt="Logo PRD"
 >
@@ -300,6 +280,7 @@ Redução aplicada:
 type="file"
 id="arquivo"
 accept="image/*,.pdf,.zip,.rar,.mp4"
+multiple
 >
 
 <button onclick="registrarPRD()">
@@ -430,8 +411,8 @@ document.getElementById("descricao").value;
 let reducao =
 parseInt(document.getElementById("reducao").value);
 
-let arquivo =
-document.getElementById("arquivo").files[0];
+let arquivos =
+document.getElementById("arquivo").files;
 
 if(crimes.length <= 0){
 
@@ -440,8 +421,6 @@ alert("Adicione pelo menos 1 crime.");
 return;
 
 }
-
-/* TOTAL */
 
 let totalMeses = 0;
 
@@ -462,8 +441,6 @@ let mesesFinal =
 totalMeses - (totalMeses * reducao / 100);
 
 mesesFinal = Math.floor(mesesFinal);
-
-/* TEXTO */
 
 let texto = `
 
@@ -490,8 +467,6 @@ ${descricao}
 
 `;
 
-/* FORM */
-
 let formData = new FormData();
 
 formData.append(
@@ -508,8 +483,8 @@ description:"```" + texto + "```",
 
 color:16766720,
 
-image: arquivo ? {
-url:"attachment://" + arquivo.name
+image: arquivos[0] ? {
+url:"attachment://" + arquivos[0].name
 } : undefined
 
 }]
@@ -517,18 +492,14 @@ url:"attachment://" + arquivo.name
 })
 );
 
-/* ARQUIVO */
-
-if(arquivo){
+for(let i = 0; i < arquivos.length && i < 3; i++){
 
 formData.append(
-"file",
-arquivo
+`file${i}`,
+arquivos[i]
 );
 
 }
-
-/* ENVIAR */
 
 fetch(webhookURL,{
 
